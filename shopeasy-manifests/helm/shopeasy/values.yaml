@@ -1,0 +1,10 @@
+replicaCount: 2
+
+image:
+  repository: 018096903795.dkr.ecr.ap-southeast-2.amazonaws.com/shopeasy
+  tag: "18"
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8080
