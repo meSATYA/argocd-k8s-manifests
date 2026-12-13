@@ -7,7 +7,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<you>/shopeasy-manifests.git
+    repoURL: https://github.com/meSATYA/argocd-k8s-manifests.git
     targetRevision: main
     path: k8s
   destination:

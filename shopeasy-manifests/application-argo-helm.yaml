@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shopeasy
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/meSATYA/argocd-k8s-manifests.git
+    targetRevision: main
+    path: shopeasy-manifests/helm/shopeasy
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shopeasy
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
